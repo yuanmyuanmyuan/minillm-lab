@@ -1,0 +1,5 @@
+# 针对 NVIDIA RTX 5070 Ti (Blackwell 架构) 建议先通过 setup_env.ps1 安装 CUDA 12.8+ 版 PyTorch：
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+PyYAML>=6.0
+numpy>=1.26.0
+tqdm>=4.66.0

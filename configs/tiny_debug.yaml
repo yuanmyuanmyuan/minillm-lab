@@ -1,0 +1,30 @@
+# 超轻量调试配置（CPU 或 GPU 几秒跑通预训练、LoRA 微调与压测）
+model:
+  vocab_size: 261
+  dim: 128
+  n_layers: 4
+  n_heads: 4
+  n_kv_heads: 2
+  max_seq_len: 256
+  rope_theta: 10000.0
+  norm_eps: 1.0e-6
+  tie_word_embeddings: true
+
+train:
+  batch_size: 8
+  grad_accum_steps: 1
+  max_steps: 40
+  lr: 3.0e-3
+  min_lr: 3.0e-4
+  warmup_steps: 5
+  weight_decay: 0.01
+  grad_clip: 1.0
+  dtype: "bfloat16"
+  log_interval: 10
+  save_dir: "checkpoints/tiny_debug"
+
+lora:
+  r: 8
+  alpha: 16.0
+  dropout: 0.05
+  target_modules: ["wq", "wk", "wv", "wo"]
